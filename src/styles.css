@@ -1,0 +1,247 @@
+:root {
+  --page: #e6efe6;
+  --ink: #10332d;
+  --muted: #48655f;
+  --line: #bfd0c3;
+  --field: #124a41;
+  --field-check: #15534a;
+  --snake: #ffd23f;
+  --fruit: #ff6f59;
+  --leaf: #9bd770;
+
+  color-scheme: light;
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--page);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.score {
+  margin-left: auto;
+}
+
+.score strong {
+  display: inline-block;
+  min-width: 2.5ch;
+  font-size: 1.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  font: inherit;
+  color: var(--ink);
+}
+
+button {
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--snake);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #ffe07a;
+}
+
+button.secondary {
+  background: #fff;
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #f0f6f0;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fruit);
+  outline-offset: 2px;
+}
+
+.board {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--field);
+  user-select: none;
+}
+
+/* Swipes steer during play; otherwise the page scrolls as usual. */
+.board[data-status='running'] {
+  touch-action: none;
+}
+
+.board svg {
+  display: block;
+  width: 100%;
+}
+
+.check {
+  fill: var(--field-check);
+}
+
+.food {
+  fill: var(--fruit);
+}
+
+.leaf {
+  fill: var(--leaf);
+}
+
+.snake {
+  fill: none;
+  stroke: var(--snake);
+  stroke-width: 0.76;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eyes {
+  fill: var(--ink);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow: auto;
+  text-align: center;
+  color: #fff;
+  background: rgb(10 42 36 / 82%);
+}
+
+.touch-hint {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-hint {
+    display: block;
+  }
+
+  .keyboard-hint {
+    display: none;
+  }
+}
+
+.save {
+  width: min(100%, 20rem);
+  text-align: left;
+}
+
+.save-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.save input {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+}
+
+.leaderboard > p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.leaderboard ol {
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.leaderboard li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.rank {
+  width: 2ch;
+  text-align: right;
+  color: var(--muted);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.points {
+  font-weight: 700;
+}
+
+@media (min-width: 50rem) {
+  main {
+    grid-template-columns: min(34rem, calc(100dvh - 7rem)) 15rem;
+    gap: 1rem 2.5rem;
+    justify-content: center;
+    max-width: none;
+    padding-top: 1.5rem;
+  }
+
+  .board {
+    grid-area: 2 / 1;
+  }
+
+  .leaderboard {
+    grid-area: 2 / 2;
+  }
+}
